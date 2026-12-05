@@ -37,3 +37,14 @@
 - Incorrect advice: The first logout flow sent me to the login page
   when I signed out from the cart. I changed it so CampusEats goes
   to the home page before signing out.
+
+## Week 6
+- Tool(s): Antigravity.
+- What I asked for: Help troubleshooting Firestore listeners and
+  moving my daily special countdown to use a Firestore timestamp.
+- What I kept or changed: I followed the lab sheet for the
+  services and hooks, and tested seeding, ordering, live status
+  updates, and order cancel myself in Firebase Console.
+- Incorrect advice: The home page first broke because vendors in
+  Firestore do not store menu inside the vendor document, so I
+  changed it to read specials from each menu subcollection.
