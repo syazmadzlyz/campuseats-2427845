@@ -2,16 +2,25 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
 
-function getSecondsRemaining() {
-  const now = new Date()
-  const endTime = new Date()
+function getSpecialEndDate(specialEndsAt) {
+  if (!specialEndsAt) {
+    return null
+  }
 
-  endTime.setHours(22, 0, 0, 0)
+  if (typeof specialEndsAt.toDate === 'function') {
+    return specialEndsAt.toDate()
+  }
 
-  return Math.max(
-    0,
-    Math.ceil((endTime.getTime() - now.getTime()) / 1000)
-  )
+  const parsed = new Date(specialEndsAt)
+  return Number.isNaN(parsed.getTime()) ? null : parsed
+}
+
+function getSecondsRemaining(endDate, nowMs) {
+  if (!endDate) {
+    return 0
+  }
+
+  return Math.max(0, Math.ceil((endDate.getTime() - nowMs) / 1000))
 }
 
 function formatCountdown(totalSeconds) {
@@ -25,17 +34,24 @@ function formatCountdown(totalSeconds) {
 }
 
 function SpecialCountdown({ item, name }) {
-  const [secondsRemaining, setSecondsRemaining] = useState(
-    getSecondsRemaining
-  )
+  const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
     const intervalId = setInterval(() => {
-      setSecondsRemaining(getSecondsRemaining())
+      setNow(Date.now())
     }, 1000)
 
     return () => clearInterval(intervalId)
   }, [])
+
+  const endDate = getSpecialEndDate(item.specialEndsAt)
+  const secondsRemaining = getSecondsRemaining(endDate, now)
+  const endLabel = endDate
+    ? endDate.toLocaleTimeString('en-MY', {
+        hour: 'numeric',
+        minute: '2-digit',
+      })
+    : ''
 
   return (
     <aside className="card">
@@ -46,7 +62,7 @@ function SpecialCountdown({ item, name }) {
 
       {secondsRemaining > 0 ? (
         <p>
-          Ends at 10:00 pm · Time left:{' '}
+          Ends at {endLabel} · Time left:{' '}
           <strong>{formatCountdown(secondsRemaining)}</strong>
         </p>
       ) : (

@@ -2,10 +2,12 @@ import { Link } from 'react-router'
 import VendorCard from '../components/VendorCard.jsx'
 import SpecialBanner from '../components/SpecialBanner.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import { useSpecials } from '../hooks/useSpecials.js'
 import { useVendors } from '../hooks/useVendors.js'
 
 function HomePage() {
   const { vendors, loading, error, reload } = useVendors()
+  const specials = useSpecials(vendors)
 
   if (loading) {
     return <Loading />
@@ -23,12 +25,6 @@ function HomePage() {
   if (vendors.length === 0) {
     return <p className="muted">No vendors available yet.</p>
   }
-
-  const specials = vendors.flatMap((vendor) =>
-    vendor.menu
-      .filter((item) => item.special)
-      .map((item) => ({ vendor, item }))
-  )
 
   return (
     <>

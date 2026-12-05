@@ -1,5 +1,22 @@
-import { collection, doc, onSnapshot, writeBatch } from 'firebase/firestore'
+import {
+  Timestamp,
+  collection,
+  doc,
+  onSnapshot,
+  writeBatch,
+} from 'firebase/firestore'
 import { db } from '../firebase.js'
+
+function getDefaultSpecialEnd() {
+  const end = new Date()
+  end.setHours(22, 0, 0, 0)
+
+  if (end.getTime() <= Date.now()) {
+    end.setDate(end.getDate() + 1)
+  }
+
+  return Timestamp.fromDate(end)
+}
 
 export function subscribeToVendors(onData, onError) {
   return onSnapshot(
@@ -40,14 +57,53 @@ export function subscribeToMenu(vendorId, onData, onError) {
   )
 }
 
+export function subscribeToSpecials(vendors, onData, onError) {
+  const byVendor = new Map()
+
+  const unsubscribes = vendors.map((vendor) =>
+    subscribeToMenu(
+      vendor.id,
+      (items) => {
+        const vendorSpecials = items
+          .filter((item) => item.special)
+          .map((item) => ({ vendor, item }))
+
+        byVendor.set(vendor.id, vendorSpecials)
+
+        const allSpecials = vendors.flatMap(
+          (v) => byVendor.get(v.id) ?? []
+        )
+        onData(allSpecials)
+      },
+      onError
+    )
+  )
+
+  return () => {
+    for (const unsubscribe of unsubscribes) {
+      unsubscribe()
+    }
+  }
+}
+
 export async function seedDemoData(vendors) {
   const batch = writeBatch(db)
+  const defaultSpecialEnd = getDefaultSpecialEnd()
 
   for (const { menu, id, ...vendor } of vendors) {
     batch.set(doc(db, 'vendors', id), vendor)
 
     for (const { id: itemId, ...item } of menu) {
-      batch.set(doc(db, 'vendors', id, 'menu', itemId), item)
+      const menuItem = item.special
+        ? {
+            ...item,
+            specialEndsAt: item.specialEndsAt
+              ? Timestamp.fromDate(new Date(item.specialEndsAt))
+              : defaultSpecialEnd,
+          }
+        : item
+
+      batch.set(doc(db, 'vendors', id, 'menu', itemId), menuItem)
     }
   }
 
