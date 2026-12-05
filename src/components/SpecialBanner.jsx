@@ -1,37 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useAuth } from '../hooks/useAuth.js'
-
-function getSpecialEndDate(specialEndsAt) {
-  if (!specialEndsAt) {
-    return null
-  }
-
-  if (typeof specialEndsAt.toDate === 'function') {
-    return specialEndsAt.toDate()
-  }
-
-  const parsed = new Date(specialEndsAt)
-  return Number.isNaN(parsed.getTime()) ? null : parsed
-}
-
-function getSecondsRemaining(endDate, nowMs) {
-  if (!endDate) {
-    return 0
-  }
-
-  return Math.max(0, Math.ceil((endDate.getTime() - nowMs) / 1000))
-}
-
-function formatCountdown(totalSeconds) {
-  const hours = Math.floor(totalSeconds / 3600)
-  const minutes = Math.floor((totalSeconds % 3600) / 60)
-  const seconds = totalSeconds % 60
-
-  return [hours, minutes, seconds]
-    .map((value) => String(value).padStart(2, '0'))
-    .join(':')
-}
+import { getSpecialCountdown } from '../features.js'
 
 function SpecialCountdown({ item, name }) {
   const [now, setNow] = useState(() => Date.now())
@@ -44,8 +14,10 @@ function SpecialCountdown({ item, name }) {
     return () => clearInterval(intervalId)
   }, [])
 
-  const endDate = getSpecialEndDate(item.specialEndsAt)
-  const secondsRemaining = getSecondsRemaining(endDate, now)
+  const { endDate, ended, formatted } = getSpecialCountdown(
+    item.specialEndsAt,
+    now
+  )
   const endLabel = endDate
     ? endDate.toLocaleTimeString('en-MY', {
         hour: 'numeric',
@@ -60,10 +32,9 @@ function SpecialCountdown({ item, name }) {
       <p className="muted">{item.description}</p>
       <p className="price">RM {item.price.toFixed(2)}</p>
 
-      {secondsRemaining > 0 ? (
+      {!ended ? (
         <p>
-          Ends at {endLabel} · Time left:{' '}
-          <strong>{formatCountdown(secondsRemaining)}</strong>
+          Ends at {endLabel} · Time left: <strong>{formatted}</strong>
         </p>
       ) : (
         <p className="muted">Today's special has ended.</p>
