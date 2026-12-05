@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { subscribeToVendors } from '../services/vendors.js'
 
 export function useVendors() {
   const [vendors, setVendors] = useState([])
@@ -7,47 +8,24 @@ export function useVendors() {
   const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
-    const controller = new AbortController()
-
-    async function loadVendors() {
-      setLoading(true)
-      setError(null)
-
-      try {
-        const response = await fetch('/api/vendors.json', {
-          signal: controller.signal,
-        })
-
-        if (!response.ok) {
-          throw new Error(`Request failed (${response.status})`)
-        }
-
-        const data = await response.json()
-
-        if (!Array.isArray(data)) {
-          throw new Error('The vendor data must be a list.')
-        }
-
-        if (!controller.signal.aborted) {
-          setVendors(data)
-        }
-      } catch (err) {
-        if (!controller.signal.aborted) {
-          setError(err.message)
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setLoading(false)
-        }
+    const unsubscribe = subscribeToVendors(
+      (data) => {
+        setVendors(data)
+        setError(null)
+        setLoading(false)
+      },
+      (err) => {
+        setError(err.message)
+        setLoading(false)
       }
-    }
+    )
 
-    loadVendors()
-
-    return () => controller.abort()
+    return unsubscribe
   }, [reloadKey])
 
   function reload() {
+    setLoading(true)
+    setError(null)
     setReloadKey((previousKey) => previousKey + 1)
   }
 
