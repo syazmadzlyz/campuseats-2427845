@@ -59,3 +59,15 @@
 - Incorrect advice: Re-seeding demo shops resets ownerUid to null,
   so I had to assign my shop's ownerUid back in Firestore Console
   after seeding before testing the vendor dashboard.
+
+## Week 8
+- Tool(s): Antigravity.
+- What I asked for: Help setting up Vitest with jsdom, writing
+  fake-timer tests for my daily special countdown, and checking
+  firebase.json for single-page app rewrites.
+- What I kept or changed: I added memo, useCallback, useMemo,
+  lazy loading, and the four test files, then ran the tests,
+  built the app, and deployed to Firebase Hosting myself.
+- Incorrect advice: Remembered to add the rewrite rule in
+  firebase.json and test /orders directly on the live URL so
+  deep links do not return a 404 page.

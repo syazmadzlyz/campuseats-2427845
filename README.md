@@ -1,6 +1,9 @@
-# React + Vite
+# CampusEats (campuseats-2427845)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live URL: https://campuseats-2427845.web.app
+Firebase project ID: campuseats-2427845
+
+This project uses React and Vite with Firebase Authentication, Cloud Firestore, and Firebase Hosting.
 
 Currently, two official plugins are available:
 

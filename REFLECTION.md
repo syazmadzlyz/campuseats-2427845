@@ -121,3 +121,49 @@ actually stops them is firestore.rules running on Google's
 servers. Every read and write is checked on the server before
 the database touches the document, so any request from a user
 who does not match the rule is rejected with permission-denied.
+
+## Week 8
+
+1. List your tests (at least 3). For each: what it checks, and
+   what bug it would catch.
+
+First, validation.test.js checks validateCheckout with a valid
+order, empty fields, and a pickup time outside 07:00 to 22:00.
+It would catch bugs where checkout accepts blank fields or lets
+a student pick a time after the cafeteria closes. Second,
+MenuItemCard.test.jsx checks that the dish name and two-decimal
+price render, that clicking Add to cart calls onAdd with the
+item, and that a sold-out item disables its button. It would
+catch broken price formatting or letting users add sold-out
+items. Third, ProtectedRoute.test.jsx mocks useAuth to check
+that guests are redirected to /login while signed-in users see
+/orders, catching broken route guards. Fourth, features.test.js
+uses fake timers to test my daily special countdown at 2 hours
+5 minutes, under 1 minute, and already ended, catching
+countdown formatting or negative-time bugs.
+
+2. Your deployment: the steps you ran, your live URL, and one
+   problem you hit (e.g. 404 on refresh) with its fix.
+
+To deploy CampusEats, I set up firebase.json pointing hosting
+to the dist folder with a single-page app rewrite from ** to
+/index.html, and pointed firestore.rules so rules deploy with
+the app. Then I ran firebase login and npm run deploy, which
+built the production bundle with Vite and uploaded dist and
+firestore.rules to Firebase Hosting. My live URL is
+https://campuseats-2427845.web.app. Without the rewrite rule in
+firebase.json, opening /orders or /vendor/2427845-masakan-panas
+directly in a new tab returns a 404 error, so adding the rewrite
+to /index.html fixed deep links on the live site.
+
+3. One decision from Weeks 5–8 you would make differently now,
+   and why.
+
+If I started Weeks 5–8 again, I would plan the Firestore data
+shape for roles and vendor ownership from Week 6 instead of
+adding ownerUid and approved later in Week 7. Having approved
+and ownerUid in place earlier would have avoided re-seeding
+overwriting my shop's ownerUid and leaving old Week 6 orders
+with vendorOwnerUid set to null. It would also have made
+testing the vendor dashboard and security rules smoother right
+from the start.
