@@ -127,6 +127,27 @@ export function deleteMenuItem(vendorId, itemId) {
   return deleteDoc(doc(db, 'vendors', vendorId, 'menu', itemId))
 }
 
+export async function setDailySpecial(vendorId, menu, itemId, endsAtValue) {
+  const batch = writeBatch(db)
+  const endDate = new Date(endsAtValue)
+
+  for (const item of menu) {
+    if (item.id !== itemId && item.special) {
+      batch.update(doc(db, 'vendors', vendorId, 'menu', item.id), {
+        special: false,
+        specialEndsAt: null,
+      })
+    }
+  }
+
+  batch.update(doc(db, 'vendors', vendorId, 'menu', itemId), {
+    special: true,
+    specialEndsAt: Timestamp.fromDate(endDate),
+  })
+
+  await batch.commit()
+}
+
 export function subscribeToSpecials(vendors, onData, onError) {
   const byVendor = new Map()
 
