@@ -17,6 +17,7 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
 import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
 import AdminPage from './pages/AdminPage.jsx'
+import DashboardPage from './pages/DashboardPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import RoleRoute from './components/RoleRoute.jsx'
 
@@ -36,6 +37,10 @@ function App() {
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
+              </Route>
+
+              <Route element={<RoleRoute roles={['vendor']} />}>
+                <Route path="dashboard" element={<DashboardPage />} />
               </Route>
 
               <Route element={<RoleRoute roles={['admin']} />}>

@@ -34,6 +34,7 @@ function VendorPage() {
   const items = menu.map((item) => ({
     ...item,
     vendorName: vendor.name,
+    vendorOwnerUid: vendor.ownerUid ?? null,
   }))
 
   const specialItem = items.find((item) => item.special)
