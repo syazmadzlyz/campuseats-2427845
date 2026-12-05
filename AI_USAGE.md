@@ -48,3 +48,14 @@
 - Incorrect advice: The home page first broke because vendors in
   Firestore do not store menu inside the vendor document, so I
   changed it to read specials from each menu subcollection.
+
+## Week 7
+- Tool(s): Antigravity.
+- What I asked for: Help checking my Firestore security rules and
+  setting up the daily special form in the vendor dashboard.
+- What I kept or changed: I followed the lab sheet for roles,
+  vendor approval, and the dashboard, and tested the rules myself
+  in the Firebase Rules Playground with student and vendor roles.
+- Incorrect advice: Re-seeding demo shops resets ownerUid to null,
+  so I had to assign my shop's ownerUid back in Firestore Console
+  after seeding before testing the vendor dashboard.

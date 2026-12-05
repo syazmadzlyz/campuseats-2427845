@@ -68,3 +68,56 @@ src/services/vendors.js reads those items live with onSnapshot,
 and SpecialBanner.jsx reads the end time on this line:
 
 const endDate = getSpecialEndDate(item.specialEndsAt)
+
+## Week 7
+
+1. Copy one rule from your firestore.rules (the order or the menu
+   rule) and explain it line by line: who is allowed, and which
+   condition stops everyone else.
+
+match /menu/{itemId} {
+  allow read: if true;
+  allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+}
+
+The first line matches any item inside a vendor's menu
+subcollection. The second line allows anyone, including guests
+who have not signed in, to read the menu so they can browse food
+items. The third line controls creating, editing and deleting
+menu items, including prices and specialEndsAt. Only an admin or
+the signed-in user whose uid matches that vendor's ownerUid is
+allowed to write. Everyone else, including students and owners
+of other stalls, fails both isAdmin() and the vendorOwner check,
+so Firestore rejects their write with permission-denied.
+
+2. For users, vendors, menu and orders: who can read and who can
+   write each one, according to your rules?
+
+For users/{uid}, only that user or an admin can read it; a user
+can create their own profile only with role set to student, can
+update their own document only without changing their role, and
+only an admin can change roles or delete a user. For
+vendors/{vendorId}, anyone can read approved stalls while owners
+and admins can also read unapproved ones; signed-in users can
+apply by creating an unapproved stall owned by themselves, owners
+can update details without changing approved or ownerUid, and
+only an admin can approve or delete a stall. For menu items,
+everyone can read, and only the stall owner or an admin can
+write. For orders, only the student who placed it, the stall's
+vendorOwnerUid, or an admin can read it; students can create an
+order for themselves with status Received and the real
+vendorOwnerUid, update only pickupTime or delete only while
+Received, while the stall owner can update only the status field.
+
+3. Why is hiding the vendor buttons in React not enough to stop a
+   student changing a menu price? What actually stops it?
+
+Hiding buttons or guarding routes with RoleRoute only changes
+what appears on the screen inside the user's browser. Because
+the Firebase config and client code run in the browser, any
+student can open DevTools or call updateDoc directly against
+Firestore and try to change a price or specialEndsAt. What
+actually stops them is firestore.rules running on Google's
+servers. Every read and write is checked on the server before
+the database touches the document, so any request from a user
+who does not match the rule is rejected with permission-denied.
