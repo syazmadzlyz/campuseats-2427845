@@ -71,3 +71,21 @@
 - Incorrect advice: Remembered to add the rewrite rule in
   firebase.json and test /orders directly on the live URL so
   deep links do not return a 404 page.
+
+## Week 9
+- Tool(s): Antigravity.
+- What I asked for: Help creating the web app manifest, PWA icons,
+  hand-written service worker with offline app-shell caching,
+  useInstallPrompt hook and header Install button, /offline.html
+  stretch fallback, and Today's special manifest shortcut.
+- What I kept or changed: Kept production-only service worker
+  registration, network-first navigation with /index.html and
+  /offline.html fallbacks, cache-first static assets, no-cache
+  headers for /sw.js in firebase.json, and the /?view=special
+  shortcut view. Added Vitest tests for useInstallPrompt, the
+  Today's special shortcut, and the service worker lifecycle.
+- Incorrect advice: The first service worker unit test failed in
+  jsdom because import.meta.url resolves to an http URL instead
+  of a file path, so I updated the test to read public/sw.js
+  directly. Also checked that cross-origin Firebase requests and
+  /__/ paths are skipped in sw.js.
