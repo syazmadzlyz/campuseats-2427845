@@ -3,6 +3,7 @@ const VERSION = 'campuseats-v1'
 const APP_SHELL = [
   '/',
   '/index.html',
+  '/offline.html',
   '/manifest.webmanifest',
   '/favicon.svg',
   '/icons/pwa-192x192.png',
@@ -64,9 +65,13 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).catch(() =>
-        caches.match('/index.html', { ignoreVary: true })
-      )
+      fetch(request).catch(async () => {
+        const cachedShell = await caches.match('/index.html', {
+          ignoreVary: true,
+        })
+        if (cachedShell) return cachedShell
+        return caches.match('/offline.html', { ignoreVary: true })
+      })
     )
     return
   }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#00685e" />
+    <title>Offline — CampusEats</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background: #f7f8fa;
+        color: #1f2933;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      }
+      main {
+        max-width: 420px;
+        background: #fff;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 0.5rem;
+        color: #00685e;
+        font-size: 1.4rem;
+      }
+      p {
+        color: #616e7c;
+        line-height: 1.5;
+        margin: 0 0 1.25rem;
+      }
+      button {
+        padding: 0.6rem 1.25rem;
+        border: 0;
+        border-radius: 8px;
+        background: #00685e;
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>You are offline</h1>
+      <p>
+        CampusEats could not load this page because there is no internet
+        connection and the app shell is not in your cache yet. Reconnect and
+        try again.
+      </p>
+      <button type="button" onclick="window.location.reload()">
+        Try again
+      </button>
+    </main>
+  </body>
+</html>
