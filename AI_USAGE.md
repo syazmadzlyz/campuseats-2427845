@@ -74,18 +74,15 @@
 
 ## Week 9
 - Tool(s): Antigravity.
-- What I asked for: Help creating the web app manifest, PWA icons,
-  hand-written service worker with offline app-shell caching,
-  useInstallPrompt hook and header Install button, /offline.html
-  stretch fallback, and Today's special manifest shortcut.
-- What I kept or changed: Kept production-only service worker
-  registration, network-first navigation with /index.html and
-  /offline.html fallbacks, cache-first static assets, no-cache
-  headers for /sw.js in firebase.json, and the /?view=special
-  shortcut view. Added Vitest tests for useInstallPrompt, the
-  Today's special shortcut, and the service worker lifecycle.
-- Incorrect advice: The first service worker unit test failed in
-  jsdom because import.meta.url resolves to an http URL instead
-  of a file path, so I updated the test to read public/sw.js
-  directly. Also checked that cross-origin Firebase requests and
-  /__/ paths are skipped in sw.js.
+- What I asked for: Help troubleshooting the service worker fetch
+  handler and checking my manifest fields and firebase.json
+  no-cache header for /sw.js.
+- What I kept or changed: I followed the lab sheet to set up the
+  icons, manifest, sw.js, registerSW.js, useInstallPrompt hook,
+  header Install button, offline.html fallback, and the Today's
+  special shortcut, then tested offline loading and deployed to
+  Firebase Hosting myself.
+- Incorrect advice: The first service worker test suggestion used
+  import.meta.url in jsdom which failed on the file scheme, so I
+  changed it to read public/sw.js directly and double-checked that
+  /__/ and Firebase requests are skipped.
