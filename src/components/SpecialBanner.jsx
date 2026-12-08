@@ -54,7 +54,10 @@ function SpecialBanner({ item }) {
   if (!user) {
     return (
       <aside className="card">
-        <Link to="/login" state={{ from: location.pathname }}>
+        <Link
+          to="/login"
+          state={{ from: `${location.pathname}${location.search}` }}
+        >
           Log in to see today’s special
         </Link>
       </aside>

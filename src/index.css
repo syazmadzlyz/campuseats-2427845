@@ -163,6 +163,12 @@ a.card:hover { border-color: var(--green-light); }
   cursor: pointer;
 }
 .btn-install:hover { opacity: 0.92; }
+.special-focus {
+  padding: 0.25rem 1rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  background: var(--green-light);
+}
 
 @media (max-width: 640px) {
   .header { flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem; }
